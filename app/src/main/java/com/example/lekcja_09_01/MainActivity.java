@@ -44,7 +44,11 @@ public class MainActivity extends AppCompatActivity {
                new View.OnClickListener() {
                    @Override
                    public void onClick(View view) {
-                       Toast.makeText(MainActivity.this, "To jest dobra odpowiedź", Toast.LENGTH_SHORT).show();
+                       if(wszystkiepytania.get(LicznikPytan).isOdpowiedz() == true) {
+                           Toast.makeText(MainActivity.this, "To jest dobra odpowiedź", Toast.LENGTH_SHORT).show();
+                       } else {
+                           Toast.makeText(MainActivity.this, "To jest zła odpowiedź", Toast.LENGTH_SHORT).show();
+                       }
                    }
                }
        );
@@ -53,7 +57,12 @@ public class MainActivity extends AppCompatActivity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        Toast.makeText(MainActivity.this, "To jest zła odpowiedź", Toast.LENGTH_SHORT).show();
+                        if (wszystkiepytania.get(LicznikPytan).isOdpowiedz() == false) {
+
+                            Toast.makeText(MainActivity.this, "To jest zła odpowiedź", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(MainActivity.this, "To jest dobra odpowwiedź", Toast.LENGTH_SHORT).show();
+                        }
                     }
                 }
         );
@@ -62,7 +71,9 @@ public class MainActivity extends AppCompatActivity {
                  @Override
                  public void onClick(View view) {
                      LicznikPytan++;
-                     wyswietlPytanie(LicznikPytan);
+                     if(LicznikPytan < wszystkiepytania.size()) {
+                         wyswietlPytanie(LicznikPytan);
+                     }
                  }
              }
      );
